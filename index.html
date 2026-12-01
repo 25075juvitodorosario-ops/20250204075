@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="shell">
+
+  <!-- Sidebar -->
+  <aside class="side">
+    <div class="side-top">
+      <a class="side-name" href="#home">{% if profile %}{{ profile.full_name }}{% else %}Portfolio{% endif %}</a>
+      <button class="side-toggle d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidenav" aria-controls="sidenav" aria-expanded="false" aria-label="Loke menu">Menu</button>
+    </div>
+    <nav id="sidenav" class="side-nav collapse d-lg-block" aria-label="Navegasaun prinsipál">
+      <a class="nav-link" href="#home">Home</a>
+      <a class="nav-link" href="#about">About Me</a>
+      <a class="nav-link" href="#education">Education</a>
+      <a class="nav-link" href="#skills">Skills</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      {% if experiences %}<a class="nav-link" href="#experience">Experience</a>{% endif %}
+      <a class="nav-link" href="#contact">Contact</a>
+    </nav>
+    <div class="side-foot d-none d-lg-flex">
+      {% if profile %}
+        <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+        {% if profile.phone %}<span>{{ profile.phone }}</span>{% endif %}
+        {% if profile.github_url or profile.linkedin_url %}
+        <div class="side-social">
+          {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+          {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+        </div>
+        {% endif %}
+      {% endif %}
+      <a class="side-admin" href="{% url 'admin:index' %}">Login Admin</a>
+    </div>
+  </aside>
+
+  <main id="main" class="main">
+
+    <!-- Home -->
+    <section id="home" class="hero">
+      {% if profile %}
+      <div class="hero-text">
+        <p class="hero-role">{{ profile.title }}</p>
+        <h1>{{ profile.full_name }}</h1>
+        <p class="hero-intro">{{ profile.short_intro }}</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-accent btn-lg">Contact Me</a>
+          {% if profile.cv %}<a href="{{ profile.cv.url }}" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">Download CV</a>{% endif %}
+        </div>
+      </div>
+      <div class="hero-photo">
+        {% if profile.photo %}
+          <img src="{{ profile.photo.url }}" alt="Fotografia {{ profile.full_name }}">
+        {% else %}
+          <div class="hero-placeholder" aria-hidden="true">{{ profile.full_name|slice:":1" }}</div>
+        {% endif %}
+      </div>
+      {% else %}
+      <div class="hero-text">
+        <h1>Portfolio</h1>
+        <p class="hero-intro">Seidauk iha perfil. Tama iha <a href="{% url 'admin:index' %}">Admin</a> no kria Profile.</p>
+      </div>
+      {% endif %}
+    </section>
+
+    <!-- About -->
+    <section id="about" class="block">
+      <h2>About Me</h2>
+      {% if profile %}
+      <div class="about-grid">
+        <div class="about-copy">
+          {% if profile.biography %}<p>{{ profile.biography|linebreaksbr }}</p>{% endif %}
+          {% if profile.about_description %}<p>{{ profile.about_description|linebreaksbr }}</p>{% endif %}
+        </div>
+        <dl class="facts">
+          {% if profile.birth_date %}<dt>Data moris</dt><dd>{{ profile.birth_date|date:"d/m/Y" }}</dd>{% endif %}
+          {% if profile.place_of_birth %}<dt>Fatin moris</dt><dd>{{ profile.place_of_birth }}</dd>{% endif %}
+          <dt>Email</dt><dd><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></dd>
+          {% if profile.phone %}<dt>Telefone</dt><dd>{{ profile.phone }}</dd>{% endif %}
+        </dl>
+      </div>
+      {% else %}<p class="empty">Seidauk iha dadus perfil.</p>{% endif %}
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="block">
+      <h2>Education</h2>
+      {% if educations %}
+      <ol class="timeline">
+        {% for e in educations %}
+        <li>
+          <span class="tl-years">{{ e.start_year }} – {% if e.end_year %}{{ e.end_year }}{% else %}agora{% endif %}</span>
+          <h3>{{ e.level }}</h3>
+          <p>{{ e.institution }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}<p class="empty">Seidauk iha dadus edukasaun.</p>{% endif %}
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="block">
+      <h2>Skills</h2>
+      {% if skills %}
+      <ul class="skills">
+        {% for s in skills %}
+        <li>
+          <div class="skill-head"><span>{{ s.name }}</span><span class="skill-pct">{{ s.level }}%</span></div>
+          <div class="skill-track" role="progressbar" aria-valuenow="{{ s.level }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ s.name }}">
+            <div class="skill-fill" data-level="{{ s.level }}"></div>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="empty">Seidauk iha skills.</p>{% endif %}
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="block">
+      <h2>Projects</h2>
+      {% if projects %}
+      <div class="row g-4">
+        {% for p in projects %}
+        <div class="col-md-6">
+          <article class="project">
+            {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.title }}" loading="lazy">{% else %}<div class="project-noimg" aria-hidden="true"></div>{% endif %}
+            <div class="project-body">
+              <h3>{{ p.title }}</h3>
+              <p>{{ p.description }}</p>
+              <ul class="tags">{% for t in p.tech_list %}<li>{{ t }}</li>{% endfor %}</ul>
+              {% if p.link %}<a href="{{ p.link }}" class="project-link" target="_blank" rel="noopener">Haree projetu</a>{% endif %}
+            </div>
+          </article>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}<p class="empty">Seidauk iha projetu.</p>{% endif %}
+    </section>
+
+    <!-- Experience -->
+    {% if experiences %}
+    <section id="experience" class="block">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        {% for x in experiences %}
+        <li>
+          <span class="tl-years">{{ x.start_date|date:"M Y" }} – {% if x.end_date %}{{ x.end_date|date:"M Y" }}{% else %}agora{% endif %}</span>
+          <h3>{{ x.position }}</h3>
+          <p class="tl-org">{{ x.organization }}</p>
+          {% if x.description %}<p>{{ x.description }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    <!-- Contact -->
+    <section id="contact" class="block">
+      <h2>Contact</h2>
+      {% for m in messages %}
+        <div class="alert alert-{% if m.tags == 'error' %}danger{% else %}success{% endif %} alert-dismissible fade show" role="alert">
+          {{ m }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Taka"></button>
+        </div>
+      {% endfor %}
+      <form method="post" action="{% url 'home' %}#contact" class="contact-form" novalidate>
+        {% csrf_token %}
+        <div class="hp" aria-hidden="true">{{ form.website }}</div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="{{ form.name.id_for_label }}" class="form-label">Naran</label>
+            {{ form.name }}{% for e in form.name.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label for="{{ form.email.id_for_label }}" class="form-label">Email</label>
+            {{ form.email }}{% for e in form.email.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-12">
+            <label for="{{ form.subject.id_for_label }}" class="form-label">Assuntu</label>
+            {{ form.subject }}{% for e in form.subject.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-12">
+            <label for="{{ form.message.id_for_label }}" class="form-label">Mensajen</label>
+            {{ form.message }}{% for e in form.message.errors %}<div class="field-error">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="col-12"><button type="submit" class="btn btn-accent btn-lg">Send Message</button></div>
+        </div>
+      </form>
+    </section>
+
+    <footer class="foot">
+      <span>© {% now "Y" %} {% if profile %}{{ profile.full_name }}{% endif %}. Dezenvolve ho Python Django.</span>
+      <a href="#home">Fila ba leten</a>
+    </footer>
+  </main>
+</div>
+{% endblock %}

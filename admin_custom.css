@@ -1,0 +1,25 @@
+:root {
+  --primary: #12263a;
+  --secondary: #1c3a56;
+  --accent: #f2a900;
+  --primary-fg: #fff;
+  --header-color: #fff;
+  --header-branding-color: #f2a900;
+  --header-bg: #12263a;
+  --link-fg: #0e7c86;
+  --link-hover-color: #0a5a62;
+  --breadcrumbs-bg: #1c3a56;
+  --breadcrumbs-fg: #dbe6f0;
+  --button-bg: #0e7c86;
+  --button-hover-bg: #0a5a62;
+  --default-button-bg: #12263a;
+  --default-button-hover-bg: #1c3a56;
+  --object-tools-bg: #12263a;
+  --object-tools-hover-bg: #1c3a56;
+}
+#site-name a { font-weight: 800; letter-spacing: -0.01em; }
+.module h2, .module caption, .inline-group h2 { background: #1c3a56; }
+.login-note { text-align: center; color: #5d6f80; margin: 0 0 16px; }
+.login-back { text-align: center; margin-top: 16px; }
+#login-form .submit-row input { background: #f2a900; color: #12263a; font-weight: 700; }
+#login-form .submit-row input:hover { background: #c98a00; color: #fff; }
